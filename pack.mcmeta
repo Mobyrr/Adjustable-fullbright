@@ -1,0 +1,17 @@
+{
+  "pack": {
+    "pack_format": 69,
+    "min_format": 65,
+	  "max_format": 75,
+    "description": "§eAdjustable fullbright for Minecraft §41.21.9 to 1.21.11"
+  },
+  "overlays": {
+    "entries": [
+      {
+        "min_format": 65,
+        "max_format": 100,
+        "directory": "v65"
+      }
+    ]
+  }
+}
