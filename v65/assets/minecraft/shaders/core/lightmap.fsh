@@ -20,12 +20,12 @@ float get_brightness(float level) {
     return level / (4.0 - 3.0 * level);
 }
 
-// vec3 notGamma(vec3 color) {
-//     float maxComponent = max(max(color.x, color.y), color.z);
-//     float maxInverted = 1.0f - maxComponent;
-//     float maxScaled = 1.0f - maxInverted * maxInverted * maxInverted * maxInverted;
-//     return color * (maxScaled / maxComponent);
-// }
+vec3 notGamma(vec3 color) {
+    float maxComponent = max(max(color.x, color.y), color.z);
+    float maxInverted = 1.0f - maxComponent;
+    float maxScaled = 1.0f - maxInverted * maxInverted * maxInverted * maxInverted;
+    return color * (maxScaled / maxComponent);
+}
 
 void main() {
     float block_brightness = get_brightness(floor(texCoord.x * 16) / 15) * lightmapInfo.BlockFactor;
@@ -63,10 +63,19 @@ void main() {
 
     color = clamp(color, 0.0, 1.0);
 
-    // vec3 notGamma = notGamma(color);
-    // color = mix(color, notGamma, lightmapInfo.BrightnessFactor);
+    vec3 notGamma = notGamma(color);
+    color = mix(color, notGamma, mix(lightmapInfo.BrightnessFactor, 1, 0.5));
     color = mix(color, vec3(0.75), 0.04);
-    color = mix(color, vec3(1), lightmapInfo.BrightnessFactor);
+
+    float fb_log_pow = 0.8;
+    float fullbright_factor = lightmapInfo.BrightnessFactor * (lightmapInfo.BrightnessFactor * fb_log_pow + (1 - fb_log_pow));
+
+    // subtle night vision if brithness slider is slow
+    if (lightmapInfo.BrightnessFactor < 0.25) {
+      fullbright_factor = mix(fullbright_factor, 1, lightmapInfo.NightVisionFactor * 0.15);
+    }
+
+    color = mix(color, vec3(1), fullbright_factor);
 
     fragColor = vec4(color, 1.0);
 }
