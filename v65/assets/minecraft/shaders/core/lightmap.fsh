@@ -64,10 +64,11 @@ void main() {
     color = clamp(color, 0.0, 1.0);
 
     vec3 notGamma = notGamma(color);
+    // vanilla lightning at minimum 50% brightness
     color = mix(color, notGamma, mix(lightmapInfo.BrightnessFactor, 1, 0.5));
     color = mix(color, vec3(0.75), 0.04);
 
-    float fb_log_pow = 0.8;
+    float fb_log_pow = 0.7;
     float fullbright_factor = lightmapInfo.BrightnessFactor * (lightmapInfo.BrightnessFactor * fb_log_pow + (1 - fb_log_pow));
 
     // subtle night vision if brithness slider is slow

@@ -1,16 +1,36 @@
 {
   "pack": {
-    "pack_format": 69,
-    "min_format": 65,
-	  "max_format": 75,
-    "description": "§eAdjustable fullbright for Minecraft §41.21.9 to 1.21.11"
+    "pack_format": 35,
+    "supported_formats": [35, 150],
+    "min_format": 35,
+	  "max_format": 150,
+    "description": "§eAdjustable fullbright for Minecraft §41.21.2 to 26.1+"
   },
   "overlays": {
     "entries": [
       {
+        "min_format": 35,
+        "max_format": 56,
+				"formats": {"min_inclusive": 35, "max_inclusive": 56},
+				"directory": "v35"
+			},
+			{
+        "min_format": 57,
+        "max_format": 64,
+				"formats": {"min_inclusive": 57, "max_inclusive": 64},
+				"directory": "v57"
+			},
+      {
         "min_format": 65,
-        "max_format": 100,
+        "max_format": 75,
+        "formats": {"min_inclusive": 65, "max_inclusive": 75},
         "directory": "v65"
+      },
+      {
+        "min_format": 76,
+        "max_format": 150,
+        "formats": {"min_inclusive": 76, "max_inclusive": 150},
+        "directory": "v76"
       }
     ]
   }
